@@ -1,137 +1,254 @@
-# Kudha (कूड़ा) — Full-Stack Scrap Collection & Bulk Resale Platform
+<div align="center">
+  <img src="./client/public/favicon.svg" alt="KUDHA Logo" width="84" height="84" />
 
-> **Mumbai Launch Operational Cluster**: Andheri East, Saki Naka Yard, Marol, Powai, Kurla, BKC.  
-> **Business Model**: Direct buyer and processor (NOT an open marketplace). Buys recyclable scrap from households, housing societies, shops, and offices; arranges fleet collection with calibrated digital scales; separates and grades material at a dedicated facility in Saki Naka; and resells in bulk to certified wholesale recyclers, paper mills, and foundries.
+  <h1>KUDHA</h1>
+  <p><strong>Your Scrap. Your Price. Your Convenience.</strong></p>
+  <p>A smart household scrap collection platform connecting homes in <strong>Bhayandar &amp; Mira Road</strong> with verified local Raddi Walas for transparent, doorstep pickups.</p>
 
----
+  <p>
+    <img src="https://img.shields.io/badge/React-18-14452F?style=for-the-badge&logo=react&logoColor=white" alt="React 18" />
+    <img src="https://img.shields.io/badge/TypeScript-5-227A4E?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Express-Node.js-14452F?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+    <img src="https://img.shields.io/badge/Prisma-SQLite-227A4E?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-3-D99B26?style=for-the-badge&logo=tailwindcss&logoColor=1E2421" alt="Tailwind CSS" />
+  </p>
+</div>
 
-## 🌟 Key Capabilities & Features
-
-### 1. Customer Public Portal
-- **Indicative Rate Catalog**: Real-time prices for Paper & OCC, Ferrous & Non-Ferrous Metals, and Recyclable Polymers (PET, HDPE, LDPE) with quality terms and mandatory inspection disclaimers.
-- **Interactive Payout Calculator**: Dynamic contribution and payout estimator based on scrap grade and estimated weight.
-- **Service Area Validation**: Doorstep collection validated against active Mumbai PIN codes (400051–400099).
-- **Multi-Step Pickup Booking**: Booking wizard capturing contact info, generator type (Household, Housing Society, Office, Shop), address, material grade, estimated weight, photo attachments, and time slots.
-- **Public & Customer Tracking**: Live status stepper (`Requested → Reviewed → Scheduled → Assigned → In Transit → Collected → Weighed → Completed`).
-- **Verifiable Digital Receipts**: Printable, PDF-ready official transaction slips detailing gross, tare, net weight, contamination deductions, and bank/UPI reference numbers.
-
-### 2. Internal Operations & Executive Command Hub
-- **Executive KPIs**: Real database-driven metrics for scrap purchased (kg & ₹), yard inventory valuation, wholesale revenue, accounts receivable, pending seller payouts, and operating profit.
-- **Pricing & Profitability Engine**: True contribution calculation at the pickup, batch, wholesale lot, and monthly level:
-  $$\text{Contribution} = \text{Resale Revenue} - \text{Scrap Purchase Cost} - \text{Transport} - \text{Handling} - \text{Sorting Losses}$$
-- **Working Capital & Risk Alerts**: Real-time warnings for overdue buyer invoices, stock aging past 14 days, low margin pickups, and buyer credit limit breaches.
-- **Bookings Management**: Filter by status, date, material, and pincode; assign partner drivers and vehicles; schedule and reschedule collections.
-- **Fleet & Route Planning**: Driver roster, vehicle payload capacities (Tata Ace, Mahindra Bolero, 3-wheeler tempo), and trip costs.
-- **Weighing & Seller Payouts**: Review digital scale measurements, approve payouts via UPI, Bank Transfer, or Cash, and record immutable audit adjustments.
-- **Batch Inventory Traceability**: Every collection generates a unique traceable stock batch (`BAT-YYYY-XXXX`). Supports storage bay moves, sorting loss adjustments, and write-offs while strictly preventing negative stock or double-selling.
-- **Wholesale Resale Module**: Contract wholesale lots from available batches, record dispatches, issue invoices, and reconcile buyer partial and full payments.
-- **Expense Tracking**: Facility rent, sorter wages, fleet diesel, calibration, and consumable packaging.
-- **Financial Reports & CSV Export**: 1-click RFC 4180 CSV export for collections, purchases, margins, inventory valuation, and audit logs.
-
-### 3. Mobile Driver Cockpit
-- Route sheet of assigned pickups with customer phone numbers and one-tap Google Maps navigation.
-- Status update controls (`Mark In Transit`, `Mark Arrived`).
-- Digital scale weighing submission: Gross weight, tare weight, contamination deduction, accepted saleable weight, photo evidence attachment, and trip expense logging.
-
-### 4. Restricted Wholesale Buyer Portal
-- Dedicated interface for industrial buyers (paper mills, smelting foundries) to review allocated lots, track outgoing dispatches, inspect invoices, and track outstanding balances without cross-buyer visibility.
+<p align="center">
+  <img src="./client/public/images/kudha-hero-bin.jpg" alt="KUDHA Household Scrap Collection" width="460" />
+</p>
 
 ---
 
-## 🛠️ Technology Stack
+## Why KUDHA?
 
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Recharts
-- **Backend**: Node.js, Express, TypeScript, Zod, JWT, bcryptjs, Helmet, Morgan
-- **Database**: SQLite with Prisma ORM (zero-config, high performance, fully relational; seamlessly swappable to PostgreSQL via `.env`)
-- **Testing**: Vitest, Supertest
+Selling household scrap shouldn't mean guessing rates or calling ten dealers. **KUDHA** keeps the experience simple, fair, and strictly for **household scrap**:
+
+- **Unit-clear comparisons** — never confuse `₹/kg` with `₹/piece`.
+- **Direct payouts (0% commission)** — final scrap payment is settled directly between the customer and the dealer after physical weighing.
+- **Flat dealer subscription model** — shops pay **₹1,111 / month** or **₹11,111 / year** (save ₹2,221/yr) to list their shop and accept pickups.
+- **Privacy first** — customer phone numbers and full addresses stay hidden until a dealer accepts the request.
+- **Built-in live chat & status updates** — every dealer status change (`Accepted`, `On The Way`, `Arriving Soon`, `Collected`, `Completed`) automatically posts a status card inside the chat.
 
 ---
 
-## 🚀 Quick Start & Setup
+## Key Features
+
+### Customer Experience
+- **Login-gated selling flow** — requires sign in before starting `/sell`; dealers are redirected cleanly to their dashboard.
+- **5-Step Sell Scrap Flow** with `sessionStorage` draft auto-save:
+  1. Select one or more of the **10 household scrap categories**
+  2. Enter optional approximate quantities (unit-aware: `kg`, `piece`, or `Custom quotation`)
+  3. Upload up to **5 scrap photos** (JPG / PNG / WEBP, max 5 MB) with gallery, phone camera capture, drag-and-drop, replace, and remove
+  4. Choose location via **GPS**, saved household addresses, or manual 6-digit PIN code
+  5. Compare nearby listed dealers on an interactive **Google Maps / OpenStreetMap** map sorted by **Best Price**, **Nearest**, **Highest Rating**, or **Fastest Pickup**
+- **Fair Best Price ranking** — prioritizes dealers who accept all requested items before comparing totals.
+- **Booking tracking** — connected checkmark stepper, manual ETA banner updated by the dealer, reschedule/cancel modals (past dates blocked), direct call, static bottom-right chat window, and post-pickup ratings.
+- **Multiple saved household addresses** CRUD in `/profile`.
+
+### Dealer Dashboard (`/dealer/dashboard`)
+- **Sidebar workspace** with Overview, New Requests, Active Bookings, Today's Pickups, Completed, Scrap Rates, Subscription, Reviews, and Shop Profile.
+- **Overview & analytics** — KPI strip + 7-day **Recharts** bar chart of direct scrap payouts (`0%` platform cut).
+- **Subscription gating** — only dealers with an active, non-expired Monthly (`₹1,111`) or Yearly (`₹11,111`) plan are listed to customers or can accept bookings.
+- **Photo Lightbox** — zoomable customer scrap photos with Prev/Next navigation right inside each request card.
+- **Forward-only status state machine** — prevents moving bookings backwards or modifying completed/cancelled/rejected orders.
+- **Booking search filter** by `#bookingNumber`, customer name, area, or PIN code.
+- **Full price matrix** — independently toggle and price all 10 household categories.
+
+---
+
+## Household Scrap Categories
+
+| # | Category | Pricing Unit | Sample Rate |
+| :-: | :--- | :--- | :--- |
+| 1 | Newspaper / Raddi | `per kg` | ~₹14/kg |
+| 2 | Old Books | `per kg` | ~₹12/kg |
+| 3 | Magazines | `per kg` | ~₹10/kg |
+| 4 | Cardboard | `per kg` | ~₹8/kg |
+| 5 | Plastic Bottles | `per kg` | ~₹15/kg |
+| 6 | Plastic Dabba / Containers | `per piece` | ~₹3/piece |
+| 7 | Iron Scrap | `per kg` | ~₹28/kg |
+| 8 | Aluminium | `per kg` | ~₹110/kg |
+| 9 | Old Electronics | `per piece` | ~₹150/piece |
+| 10 | Other Household Scrap | `Custom quotation` | Quote |
+
+> *Sample rates are illustrative only. Every dealer sets their own live rates, and final payout is confirmed after physical inspection.*
+
+---
+
+## Service Coverage (Bhayandar & Mira Road)
+
+| Area | PIN Code |
+| :--- | :--- |
+| **Mira Road East** | `401107` |
+| **Bhayandar West** | `401101` |
+| **Bhayandar East** | `401105` |
+| **Mira Road West / Kashimira** | `401104` |
+| **Dahisar East** *(nearby)* | `400068` |
+| **Naigaon East** *(nearby)* | `401208` |
+
+---
+
+## Revenue Model
+
+| Plan | Price | Duration | Benefits |
+| :--- | :--- | :--- | :--- |
+| **Monthly Plan** | **₹1,111** / month | 30 days | Listed in search, unlimited requests, chat, photo view, **0% commission** |
+| **Yearly Plan** | **₹11,111** / year | 365 days | Save **₹2,221/yr** (~₹926/mo), everything in Monthly, **0% commission** |
+
+*Demo mode activates plans immediately without charging a card; plug in Razorpay or UPI AutoPay for live production billing.*
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  C["React + Vite Client\n(Port 3000)"] -->|"/api & /uploads proxy"| S["Express + TypeScript API\n(Port 5000)"]
+  S --> P["Prisma ORM"]
+  P --> DB[("SQLite DB\nserver/prisma/dev.db")]
+  S --> U["Local Uploads\nserver/uploads/"]
+  C --> M["Google Maps (@vis.gl/react-google-maps)\nor OpenStreetMap Fallback (Leaflet)"]
+```
+
+### Design System (60–30–10)
+| Role | Color | Hex |
+| :--- | :--- | :--- |
+| **60% Neutral Paper** | Warm Recycled Paper / Kraft Sand / Card White | `#F4F1EA` · `#EBE6DC` · `#FFFFFF` |
+| **30% Brand Green** | Deep Forest Green / Eco Emerald / Soft Tint | `#14452F` · `#227A4E` · `#E4F0E9` |
+| **10% Value Accent** | Brass Gold | `#D99B26` |
+
+---
+
+## Project Structure
+
+```text
+kudha/
+├── client/                     # React + Vite + Tailwind CSS frontend
+│   ├── public/
+│   │   ├── favicon.svg         # KUDHA house-leaf SVG logo & tab icon
+│   │   └── images/
+│   │       └── kudha-hero-bin.jpg
+│   └── src/
+│       ├── api/client.ts       # Typed fetch wrapper with JWT auth
+│       ├── components/common/  # Navbar, KudhaLogo, DealerMap, ChatDrawer, Reveal, StatusBadge
+│       ├── context/            # AuthContext & ToastContext
+│       ├── pages/
+│       │   ├── HomePage.tsx
+│       │   ├── customer/       # CustomerAuthPage, SellScrapPage, MyBookingsPage, ProfilePage
+│       │   └── dealer/         # DealerAuthPage, DealerDashboardPage
+│       └── types/index.ts
+├── server/                     # Node.js + Express + Prisma backend
+│   ├── prisma/
+│   │   ├── schema.prisma       # Users, SavedAddress, Dealer, ScrapCategory, DealerPrice, ScrapRequest, Booking, Message, Review
+│   │   └── seed.ts             # Clean seed (Tanmay + 1 subscribed shop)
+│   └── src/
+│       ├── controllers/        # auth, scrap, booking, dealer
+│       ├── middleware/         # JWT auth, role guard, error handler
+│       ├── routes/api.ts       # REST API routes + multer photo uploads
+│       └── services/geoService.ts
+└── .env.example                # Environment template
+```
+
+---
+
+## Getting Started
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm (v9 or higher)
+- **Node.js** 18+
+- **npm** 9+
 
-### 1. Install & Initialize Everything
-From the project root:
+### 1. Clone & Install
+
 ```bash
-# Setup both backend (DB push, seed) and frontend packages
-npm run setup
+git clone https://github.com/tanmaychouhan28/kudha.git
+cd kudha
+npm install
+npm --prefix server install
+npm --prefix client install
 ```
 
-Or manually:
+### 2. Configure Environment
+
+Create `server/.env` (based on `.env.example`):
+
+```env
+PORT=5000
+NODE_ENV=development
+DATABASE_URL="file:./dev.db"
+JWT_SECRET=replace_with_a_strong_random_secret
+JWT_EXPIRES_IN=7d
+```
+
+Optional — to use **Google Maps** instead of the default OpenStreetMap/Leaflet preview, create `client/.env`:
+
+```env
+VITE_API_BASE_URL="/api"
+VITE_GOOGLE_MAPS_API_KEY="your_google_maps_api_key"
+```
+
+### 3. Setup Database & Seed Demo Accounts
+
 ```bash
-# 1. Setup Backend
 cd server
-npm install
-npm run db:setup
-cd ..
-
-# 2. Setup Frontend
-cd client
-npm install
+npx prisma db push
+npx prisma generate
+npm run db:seed
 cd ..
 ```
 
-### 2. Run Development Server
+### 4. Run Locally
+
 ```bash
-# Runs both backend API (port 5000) and frontend (port 3000) concurrently
 npm run dev
 ```
 
-Visit the application in your browser:
-- **Frontend App**: [http://localhost:3000](http://localhost:3000)
-- **Backend API**: [http://localhost:5000/api](http://localhost:5000/api)
-- **Health Check**: [http://localhost:5000/health](http://localhost:5000/health)
+- **Frontend**: `http://localhost:3000/`
+- **Backend API**: `http://localhost:5000/health`
 
-### 3. Run Automated Tests
-```bash
-npm run test
-```
+*(On Windows PowerShell if execution policy blocks `npm.ps1`, use `npm.cmd run dev`.)*
 
 ---
 
-## 👥 Demo Role Credentials & Testing
+## Demo Accounts (Local Seed)
 
-The application includes a **Quick Role Switcher bar** at the very top of every screen to let you instantly switch between all 5 roles with a single click:
-
-| Role | Email | Password | Primary Interface |
+| Role | Login | Password / PIN | Notes |
 | :--- | :--- | :--- | :--- |
-| **Owner / Admin** | `admin@kudha.in` | `admin123` | Operations Command Hub (`/operations`) |
-| **Operations Staff**| `ops@kudha.in` | `ops123` | Booking & Fleet Management (`/operations`) |
-| **Partner Driver** | `driver1@kudha.in` | `driver123` | Mobile Driver Cockpit (`/driver`) |
-| **Customer** | `customer1@gmail.com` | `customer123` | Customer Portal & Receipts (`/customer/dashboard`) |
-| **Wholesale Buyer** | `buyer1@mumbairecyclers.com`| `buyer123` | Wholesale Buyer Portal (`/buyer/portal`) |
+| **Customer (Tanmay)** | `9820011223` | `123456` | Default address in Mira Road East (`401107`) |
+| **Subscribed Dealer** | `9820111001` | `123456` | `Ramesh Raddi Center` — **Yearly Active (₹11,111)** |
 
 ---
 
-## 📦 Database Entities & Schema
+## Key API Endpoints
 
-```
-User (1) ──────── (1) Customer / Driver / WholesaleBuyer
-  │
-  ├────── (N) PickupRequest (KUD-YYYY-XXXX)
-  │              │
-  │              ├────── (1) WeighingRecord (Gross, Tare, Contamination, Net)
-  │              ├────── (1) SellerPayment (RCP-YYYY-XXXX) ── (N) PaymentAdjustment
-  │              ├────── (1) StockBatch (BAT-YYYY-XXXX) ───── (N) StockMovement
-  │              └────── (N) PickupStatusHistory
-  │
-  ├────── (N) Route (RT-MUM-YYYY-XXX) ── (N) Vehicle (MH-XX)
-  ├────── (N) WholesaleLot (LOT-YYYY-XXXX) ── (1) WholesaleSale (SO-YYYY-XXXX)
-  │                                                  │
-  │                                                  ├────── (1) DispatchRecord
-  │                                                  └────── (1) Invoice ── (N) BuyerPayment
-  ├────── (N) Expense (Facility Rent, Sorter Wages, Fleet Diesel)
-  └────── (N) AuditLog (State diffs, Actor, Timestamp)
-```
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/customer/register` · `/login` | Customer registration & mobile login |
+| `POST` | `/api/auth/dealer/register` · `/login` | Dealer registration & login |
+| `GET` | `/api/scrap/categories` | All 10 household categories & PIN zones |
+| `POST` | `/api/scrap/upload-photos` | Upload up to 5 scrap photos (`JPG/PNG/WEBP`) |
+| `POST` | `/api/dealers/discover` | Discover subscribed, in-radius dealers with unit-aware estimates |
+| `GET` | `/api/dealers/:id` | Dealer profile, live prices, and verified DB reviews |
+| `POST` | `/api/bookings` | Create a pickup request (duplicate-guarded & subscription-checked) |
+| `GET` | `/api/bookings/my` | Customer bookings & live tracking statuses |
+| `PATCH` | `/api/bookings/:id/cancel` · `/reschedule` | Cancel or reschedule pickup (auto-notifies in chat) |
+| `GET` / `POST` | `/api/bookings/:id/messages` | In-app booking chat (unlocked after dealer accepts) |
+| `POST` | `/api/bookings/:id/review` | Submit 1–5 star review after completion |
+| `GET` | `/api/dealer/dashboard` | Dealer KPIs, 7-day payout chart, bookings, prices, subscription |
+| `PUT` | `/api/dealer/prices` · `/profile` | Update household category rates or shop profile |
+| `POST` | `/api/dealer/bookings/:id/accept` · `/reject` | Accept (requires active plan) or reject request |
+| `PATCH` | `/api/dealer/bookings/:id/status` | Forward-only status/ETA update (auto-posts chat update) |
+| `POST` | `/api/dealer/subscription` | Activate Monthly (`₹1,111`) or Yearly (`₹11,111`) plan |
 
 ---
 
-## 🛡️ Security & Reliability Best Practices
-- **Password Hashing**: Salted `bcryptjs` hashing.
-- **RBAC Enforcement**: Middleware verified server-side on every protected endpoint.
-- **Negative Stock & Double-Sell Protection**: Transactional inventory reservation during wholesale lot creation.
-- **Financial Immutability**: Corrections recorded via `PaymentAdjustment` rather than silent database overwrites.
-- **Input Sanitization**: Strict schema validation via `zod`.
+## Privacy & Security
+- Passwords hashed with `bcryptjs`; sessions protected via JWT bearer tokens.
+- Customer phone number and full pickup address are masked on `REQUEST_SENT` and revealed only after the dealer accepts.
+- `.env`, SQLite `.db` files, and `uploads/` are strictly git-ignored.
+
+---
+
+<div align="center">
+  Built with care for cleaner homes and fairer local recycling. ♻️
+</div>
