@@ -210,6 +210,31 @@ npm run dev
 
 ---
 
+## Deploy on Render
+
+This repository includes a single-service **`render.yaml`** Blueprint where the Express server builds and serves the React frontend (`client/dist`), `/api`, and `/uploads` from one Web Service.
+
+### Option A — Blueprint (Recommended)
+1. Sign in to [Render](https://dashboard.render.com/) and click **New → Blueprint**.
+2. Connect the GitHub repo `tanmaychouhan28/kudha` (branch `main`).
+3. Render reads `render.yaml` automatically and configures `kudha` (`region: singapore`, `/health` check, and auto-generated `JWT_SECRET`).
+4. Click **Apply**. On first boot, KUDHA pushes the Prisma schema and automatically seeds the 10 household categories + demo accounts (`Tanmay` and `Ramesh Raddi Center`) if the database is empty.
+
+### Option B — Manual Web Service
+| Setting | Value |
+| :--- | :--- |
+| **Runtime** | `Node` |
+| **Build Command** | `npm run render:build` |
+| **Start Command** | `npm run start` |
+| **Health Check Path** | `/health` |
+| **Env Vars** | `NODE_ENV=production`, `DATABASE_URL=file:./dev.db`, `JWT_SECRET=<random>`, `JWT_EXPIRES_IN=7d` |
+
+*(Optional: add `VITE_GOOGLE_MAPS_API_KEY` before building to enable Google Maps instead of the built-in OpenStreetMap/Leaflet map.)*
+
+> **Storage note:** Render's **Free** tier uses an ephemeral filesystem — SQLite data (`dev.db`) and uploaded photos (`uploads/`) reset on redeploy or spin-down. For permanent storage, upgrade to a **Starter** plan and attach a Persistent Disk at `/var/data` with `DATABASE_URL=file:/var/data/dev.db` and `UPLOADS_DIR=/var/data/uploads` (or migrate Prisma to PostgreSQL + Cloudinary).
+
+---
+
 ## Demo Accounts (Local Seed)
 
 | Role | Login | Password / PIN | Notes |

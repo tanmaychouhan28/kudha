@@ -1,0 +1,33 @@
+# Render Blueprint for KUDHA (single unified Web Service: Express API + React Vite build)
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: kudha
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run render:build
+    startCommand: npm run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./dev.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # Optional: uncomment and add your Google Maps key for interactive Google Maps
+      # (Without it, KUDHA automatically uses OpenStreetMap/Leaflet)
+      # - key: VITE_GOOGLE_MAPS_API_KEY
+      #   sync: false
+
+    # Note: Render Free tier has an ephemeral filesystem (SQLite data and /uploads reset
+    # on redeploy/restart). For persistent data in production, upgrade to `plan: starter`
+    # and uncomment the disk + envVars below:
+    # disk:
+    #   name: kudha-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # And update DATABASE_URL -> file:/var/data/dev.db and add UPLOADS_DIR -> /var/data/uploads

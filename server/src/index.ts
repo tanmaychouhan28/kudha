@@ -1,14 +1,28 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
 import { app } from './app';
+import { ensureDefaultData } from './bootstrap';
 
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
-app.listen(PORT, () => {
-  console.log(`
+async function start() {
+  try {
+    await ensureDefaultData();
+  } catch (err) {
+    console.error('Warning: baseline seed check failed:', err);
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`
   ==============================================================
-  🚀 KUDHA Scrap Collection & Resale Platform Backend
-  📡 Server running on: http://localhost:${PORT}
-  📍 Launch Area: Mumbai (Andheri East, Saki Naka, Powai, Kurla)
-  🛡️ Environment: ${process.env.NODE_ENV || 'development'}
+  KUDHA – Smart Household Scrap Collection Platform
+  Server listening on: http://0.0.0.0:${PORT}
+  Service Area: Bhayandar & Mira Road
+  Environment: ${process.env.NODE_ENV || 'development'}
   ==============================================================
-  `);
-});
+    `);
+  });
+}
+
+start();

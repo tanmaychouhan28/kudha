@@ -10,6 +10,8 @@
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "build": "npm --prefix server run build && npm --prefix client run build",
+    "render:build": "npm install --include=dev --prefix server && npm install --include=dev --prefix client && npm --prefix server run db:generate && npm --prefix server run build && npm --prefix client run build",
+    "start": "npm --prefix server run db:push && npm --prefix server run start",
     "test": "npm --prefix server run test",
     "seed": "npm --prefix server run db:seed"
   },
