@@ -1,0 +1,31 @@
+{
+  "name": "kudha",
+  "version": "1.0.0",
+  "description": "Full-Stack Scrap Collection & Bulk Resale Platform for Mumbai, India",
+  "scripts": {
+    "setup": "npm run setup:server && npm run setup:client",
+    "setup:server": "npm --prefix server install && npm --prefix server run db:setup",
+    "setup:client": "npm --prefix client install",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "test": "npm --prefix server run test",
+    "seed": "npm --prefix server run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "scrap-collection",
+    "recycling",
+    "waste-management",
+    "mumbai",
+    "full-stack",
+    "prisma",
+    "react",
+    "typescript"
+  ],
+  "author": "Kudha Recycling Services Pvt Ltd",
+  "license": "ISC"
+}

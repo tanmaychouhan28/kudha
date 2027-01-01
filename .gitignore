@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Build outputs
+dist/
+server/dist/
+client/dist/
+
+# Private environment files & secrets
+.env
+.env.*
+*.env
+server/.env
+client/.env
+!.env.example
+!client/.env.example
+!server/.env.example
+
+# Local databases (contain private user & booking data)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+server/dev.db
+server/dev.db-journal
+server/prisma/dev.db
+server/prisma/dev.db-journal
+
+# User-uploaded photos
+uploads/
+server/uploads/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

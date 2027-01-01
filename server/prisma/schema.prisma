@@ -1,0 +1,198 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  userCode     String   @unique
+  role         String   @default("CUSTOMER") // CUSTOMER, DEALER
+  fullName     String
+  phone        String   @unique
+  email        String?  @unique
+  passwordHash String
+  area         String?
+  pincode      String?
+  address      String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  savedAddresses SavedAddress[]
+  dealerProfile  Dealer?
+  scrapRequests  ScrapRequest[]
+  bookings       Booking[]      @relation("CustomerBookings")
+  messages       Message[]
+  reviews        Review[]
+  auditLogs      AuditLog[]
+}
+
+model SavedAddress {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label       String   @default("Home") // Home, Parents, Flat 2, etc.
+  fullAddress String
+  area        String
+  pincode     String
+  latitude    Float?
+  longitude   Float?
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Dealer {
+  id                 String   @id @default(uuid())
+  userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessName       String
+  ownerName          String
+  phone              String
+  email              String?
+  shopAddress        String
+  area               String
+  pincode            String
+  latitude           Float    @default(19.1075)
+  longitude          Float    @default(72.8856)
+  serviceRadiusKm    Float    @default(6.0)
+  workingHours       String   @default("8:30 AM – 7:30 PM")
+  profileImage       String?
+  identityDocRef     String?
+  businessDocRef     String?
+  isVerified            Boolean   @default(false)
+  isDemo                Boolean   @default(false)
+  isAvailable           Boolean   @default(true)
+  subscriptionPlan      String    @default("NONE") // NONE, MONTHLY, YEARLY
+  subscriptionStatus    String    @default("INACTIVE") // INACTIVE, ACTIVE, EXPIRED
+  subscriptionFee       Int?      // 1111 (monthly) or 11111 (yearly)
+  subscriptionStartedAt DateTime?
+  subscriptionExpiresAt DateTime?
+  subscriptionRef       String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  prices   DealerPrice[]
+  bookings Booking[]     @relation("DealerBookings")
+  reviews  Review[]
+}
+
+model ScrapCategory {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String   @unique
+  description String?
+  unitType    String   @default("kg") // kg, piece, custom
+  unitLabel   String   @default("per kg")
+  sampleRate  Float?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  dealerPrices DealerPrice[]
+}
+
+model DealerPrice {
+  id              String        @id @default(uuid())
+  dealerId        String
+  dealer          Dealer        @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+  scrapCategoryId String
+  scrapCategory   ScrapCategory @relation(fields: [scrapCategoryId], references: [id], onDelete: Cascade)
+  pricePerUnit    Float?
+  isAccepted      Boolean       @default(true)
+  updatedAt       DateTime      @updatedAt
+
+  @@unique([dealerId, scrapCategoryId])
+}
+
+model ScrapRequest {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemsJson     String   // JSON array of { categoryId, code, name, unitType, unitLabel, quantity }
+  photosJson    String   @default("[]") // JSON array of uploaded image URLs
+  pickupAddress String
+  area          String?
+  pincode       String
+  latitude      Float?
+  longitude     Float?
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  bookings Booking[]
+}
+
+model Booking {
+  id              String       @id @default(uuid())
+  bookingNumber   String       @unique
+  userId          String
+  user            User         @relation("CustomerBookings", fields: [userId], references: [id])
+  dealerId        String
+  dealer          Dealer       @relation("DealerBookings", fields: [dealerId], references: [id])
+  scrapRequestId  String
+  scrapRequest    ScrapRequest @relation(fields: [scrapRequestId], references: [id])
+  itemsJson       String       // Snapshot with dealer's quoted price per unit at booking time
+  photosJson      String       @default("[]")
+  pickupAddress   String
+  userPincode     String
+  distanceKm      Float
+  pickupType      String       @default("ASAP") // ASAP, LATER, CUSTOM
+  scheduledDate   String?
+  scheduledTime   String?
+  estimatedTotal  Float?
+  finalAmount     Float?
+  etaMinutes      Int?
+  status          String       @default("REQUEST_SENT") // REQUEST_SENT, DEALER_ACCEPTED, DEALER_ON_THE_WAY, ARRIVING_SOON, SCRAP_COLLECTED, COMPLETED, CANCELLED, REJECTED
+  userNotes       String?
+  dealerNotes     String?
+  rejectionReason String?
+  acceptedAt      DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  messages Message[]
+  review   Review?
+}
+
+model Message {
+  id           String   @id @default(uuid())
+  bookingId    String
+  booking      Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  senderUserId String
+  senderUser   User     @relation(fields: [senderUserId], references: [id])
+  senderRole   String   // CUSTOMER, DEALER
+  body         String
+  createdAt    DateTime @default(now())
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  bookingId String   @unique
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  dealerId  String
+  dealer    Dealer   @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id                String   @id @default(uuid())
+  entityType        String
+  entityId          String
+  action            String
+  performedByUserId String?
+  performedByUser   User?    @relation(fields: [performedByUserId], references: [id])
+  previousStateJson String?
+  newStateJson      String?
+  ipAddress         String?
+  userAgent         String?
+  timestamp         DateTime @default(now())
+}
